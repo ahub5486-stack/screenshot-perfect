@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CreatorRouteImport } from './routes/creator'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as MyAgentsRouteImport } from './routes/my-agents'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as CategoriesIndexRouteImport } from './routes/categories.index'
+import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
+import { Route as AgentsAgentIdIndexRouteImport } from './routes/agents.$agentId.index'
+import { Route as AgentsAgentIdGetRouteImport } from './routes/agents.$agentId.get'
+import { Route as AgentsAgentIdTalkRouteImport } from './routes/agents.$agentId.talk'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreatorRoute = CreatorRouteImport.update({
+  id: '/creator',
+  path: '/creator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyAgentsRoute = MyAgentsRouteImport.update({
+  id: '/my-agents',
+  path: '/my-agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesIndexRoute = CategoriesIndexRouteImport.update({
+  id: '/categories/',
+  path: '/categories/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesSlugRoute = CategoriesSlugRouteImport.update({
+  id: '/categories/$slug',
+  path: '/categories/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsAgentIdIndexRoute = AgentsAgentIdIndexRouteImport.update({
+  id: '/agents/$agentId/',
+  path: '/agents/$agentId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsAgentIdGetRoute = AgentsAgentIdGetRouteImport.update({
+  id: '/agents/$agentId/get',
+  path: '/agents/$agentId/get',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsAgentIdTalkRoute = AgentsAgentIdTalkRouteImport.update({
+  id: '/agents/$agentId/talk',
+  path: '/agents/$agentId/talk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/creator': typeof CreatorRoute
+  '/explore': typeof ExploreRoute
+  '/my-agents': typeof MyAgentsRoute
+  '/profile': typeof ProfileRoute
+  '/support': typeof SupportRoute
+  '/categories/$slug': typeof CategoriesSlugRoute
+  '/categories/': typeof CategoriesIndexRoute
+  '/agents/$agentId/get': typeof AgentsAgentIdGetRoute
+  '/agents/$agentId/talk': typeof AgentsAgentIdTalkRoute
+  '/agents/$agentId/': typeof AgentsAgentIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/creator': typeof CreatorRoute
+  '/explore': typeof ExploreRoute
+  '/my-agents': typeof MyAgentsRoute
+  '/profile': typeof ProfileRoute
+  '/support': typeof SupportRoute
+  '/categories/$slug': typeof CategoriesSlugRoute
+  '/categories': typeof CategoriesIndexRoute
+  '/agents/$agentId/get': typeof AgentsAgentIdGetRoute
+  '/agents/$agentId/talk': typeof AgentsAgentIdTalkRoute
+  '/agents/$agentId': typeof AgentsAgentIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/creator': typeof CreatorRoute
+  '/explore': typeof ExploreRoute
+  '/my-agents': typeof MyAgentsRoute
+  '/profile': typeof ProfileRoute
+  '/support': typeof SupportRoute
+  '/categories/$slug': typeof CategoriesSlugRoute
+  '/categories/': typeof CategoriesIndexRoute
+  '/agents/$agentId/get': typeof AgentsAgentIdGetRoute
+  '/agents/$agentId/talk': typeof AgentsAgentIdTalkRoute
+  '/agents/$agentId/': typeof AgentsAgentIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/creator'
+    | '/explore'
+    | '/my-agents'
+    | '/profile'
+    | '/support'
+    | '/categories/$slug'
+    | '/categories/'
+    | '/agents/$agentId/get'
+    | '/agents/$agentId/talk'
+    | '/agents/$agentId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/creator'
+    | '/explore'
+    | '/my-agents'
+    | '/profile'
+    | '/support'
+    | '/categories/$slug'
+    | '/categories'
+    | '/agents/$agentId/get'
+    | '/agents/$agentId/talk'
+    | '/agents/$agentId'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/creator'
+    | '/explore'
+    | '/my-agents'
+    | '/profile'
+    | '/support'
+    | '/categories/$slug'
+    | '/categories/'
+    | '/agents/$agentId/get'
+    | '/agents/$agentId/talk'
+    | '/agents/$agentId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  CreatorRoute: typeof CreatorRoute
+  ExploreRoute: typeof ExploreRoute
+  MyAgentsRoute: typeof MyAgentsRoute
+  ProfileRoute: typeof ProfileRoute
+  SupportRoute: typeof SupportRoute
+  CategoriesSlugRoute: typeof CategoriesSlugRoute
+  CategoriesIndexRoute: typeof CategoriesIndexRoute
+  AgentsAgentIdGetRoute: typeof AgentsAgentIdGetRoute
+  AgentsAgentIdTalkRoute: typeof AgentsAgentIdTalkRoute
+  AgentsAgentIdIndexRoute: typeof AgentsAgentIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creator': {
+      id: '/creator'
+      path: '/creator'
+      fullPath: '/creator'
+      preLoaderRoute: typeof CreatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-agents': {
+      id: '/my-agents'
+      path: '/my-agents'
+      fullPath: '/my-agents'
+      preLoaderRoute: typeof MyAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories/': {
+      id: '/categories/'
+      path: '/categories'
+      fullPath: '/categories/'
+      preLoaderRoute: typeof CategoriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories/$slug': {
+      id: '/categories/$slug'
+      path: '/categories/$slug'
+      fullPath: '/categories/$slug'
+      preLoaderRoute: typeof CategoriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/$agentId/': {
+      id: '/agents/$agentId/'
+      path: '/agents/$agentId'
+      fullPath: '/agents/$agentId/'
+      preLoaderRoute: typeof AgentsAgentIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/$agentId/get': {
+      id: '/agents/$agentId/get'
+      path: '/agents/$agentId/get'
+      fullPath: '/agents/$agentId/get'
+      preLoaderRoute: typeof AgentsAgentIdGetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/$agentId/talk': {
+      id: '/agents/$agentId/talk'
+      path: '/agents/$agentId/talk'
+      fullPath: '/agents/$agentId/talk'
+      preLoaderRoute: typeof AgentsAgentIdTalkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  CreatorRoute: CreatorRoute,
+  ExploreRoute: ExploreRoute,
+  MyAgentsRoute: MyAgentsRoute,
+  ProfileRoute: ProfileRoute,
+  SupportRoute: SupportRoute,
+  CategoriesSlugRoute: CategoriesSlugRoute,
+  CategoriesIndexRoute: CategoriesIndexRoute,
+  AgentsAgentIdGetRoute: AgentsAgentIdGetRoute,
+  AgentsAgentIdTalkRoute: AgentsAgentIdTalkRoute,
+  AgentsAgentIdIndexRoute: AgentsAgentIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

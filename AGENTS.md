@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Catalog is sample data in `src/data/catalog.ts`; replace it with live data behind `src/lib/myagent-config.ts`, the only place that names the MyAgent backend. Why: one boundary to wire, no mocked sign-in or billing.
+- Visitor settings (language, currency, role preview, saved agents, drafts) live in `src/lib/prefs.tsx` on the device until the MyAgent backend owns accounts. Why: sign-in belongs to MyAgent, not this site.
+- Agent avatars are CDN pointers in `src/assets/avatars/<agent id>.webp.asset.json`, resolved by `src/lib/avatars.ts`. Why: light thumbnails, nothing binary in the repo.
