@@ -11,3 +11,10 @@ export function agentNameProblem(name: string): string | null {
   }
   return null;
 }
+
+/** Website and social links are optional, but when given they must be full web addresses. */
+export function linkProblem(label: string, value: string): string | null {
+  const clean = value.trim();
+  if (!clean) return null;
+  return /^https?:\/\/[^\s.]+\.\S+$/.test(clean) ? null : `${label} should start with https://`;
+}

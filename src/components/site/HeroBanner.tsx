@@ -43,7 +43,7 @@ export function HeroBanner() {
       onMouseLeave={() => setHovered(false)}
       className="relative overflow-hidden rounded-3xl border border-border bg-hero shadow-glow"
     >
-      <div className="relative h-[26rem] sm:h-[24rem]">
+      <div className="relative h-[28rem] sm:h-[24rem]">
         {heroPods.map((pod, i) => {
           const agent = getAgent(pod.agentId);
           const active = i === index;
@@ -55,7 +55,7 @@ export function HeroBanner() {
               aria-label={`${i + 1} of ${count}: ${pod.title}`}
               aria-hidden={!active}
               inert={!active}
-              className={`absolute inset-0 grid grid-rows-[auto_minmax(0,1fr)] gap-2 p-6 transition-opacity duration-700 ease-out sm:grid-cols-[minmax(0,1fr)_auto] sm:grid-rows-1 sm:items-center sm:gap-8 sm:p-10 lg:px-16 ${active ? "opacity-100" : "pointer-events-none opacity-0"}`}
+              className={`absolute inset-0 grid grid-rows-[auto_minmax(0,1fr)] gap-2 p-6 pb-16 transition-opacity duration-700 ease-out sm:grid-cols-[minmax(0,1fr)_auto] sm:grid-rows-1 sm:items-center sm:gap-8 sm:p-10 sm:pb-10 lg:px-16 ${active ? "opacity-100" : "pointer-events-none opacity-0"}`}
             >
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-pumpkin">AI agents for</p>
@@ -100,9 +100,10 @@ export function HeroBanner() {
                     decoding="async"
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-background/80 px-3 py-2 text-sm font-bold">
-                    {agent.name}
-                    <SampleTag />
+                  <SampleTag className="absolute left-1.5 top-1.5 sm:hidden" />
+                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-background/80 px-3 py-1.5 text-sm font-bold sm:py-2">
+                    <span className="min-w-0 truncate">{agent.name}</span>
+                    <SampleTag className="hidden shrink-0 sm:inline-flex" />
                   </span>
                 </Link>
               ) : null}

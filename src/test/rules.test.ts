@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { agents } from "@/data/catalog";
 import { currencyForVisitor, formatPrice, priceFor } from "@/lib/pricing";
-import { agentNameProblem } from "@/lib/rules";
+import { agentNameProblem, linkProblem } from "@/lib/rules";
 
 describe("pricing", () => {
   it("shows rupees to visitors in India and dollars to everyone else", () => {
@@ -18,6 +18,15 @@ describe("pricing", () => {
     expect(priceFor("pro", "monthly", "USD")).toBe(12);
     expect(formatPrice(priceFor("free", "yearly", "USD"), "USD")).toBe("Free");
     expect(formatPrice(1999, "INR")).toBe("₹1,999");
+  });
+});
+
+describe("creator links", () => {
+  it("accepts empty or full web addresses and rejects anything else", () => {
+    expect(linkProblem("Website", "")).toBeNull();
+    expect(linkProblem("Website", "https://example.com/shop")).toBeNull();
+    expect(linkProblem("Social link", "instagram")).not.toBeNull();
+    expect(linkProblem("Social link", "https://nodot")).not.toBeNull();
   });
 });
 

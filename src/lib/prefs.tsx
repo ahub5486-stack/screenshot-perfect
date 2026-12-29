@@ -16,7 +16,7 @@ export type AgentDraft = {
   yearly: string;
   website: string;
   social: string;
-  status: "Draft" | "Sent for review";
+  status: "Draft" | "Sent for review" | "Approved" | "Needs changes";
 };
 
 type Stored = {

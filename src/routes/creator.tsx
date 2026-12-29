@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { categories } from "@/data/catalog";
 import { pageHead } from "@/lib/page-head";
 import { usePrefs, type AgentDraft } from "@/lib/prefs";
-import { agentNameProblem } from "@/lib/rules";
+import { agentNameProblem, linkProblem } from "@/lib/rules";
 
 export const Route = createFileRoute("/creator")({
   head: () => ({
@@ -42,6 +42,7 @@ function Creator() {
   const { drafts, saveDraft, removeDraft } = usePrefs();
   const [step, setStep] = useState(0);
   const [f, setF] = useState(empty);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const set = (k: keyof typeof empty) => (v: string) => setF((p) => ({ ...p, [k]: v }));
 
   const problem = (): string | null => {
@@ -51,7 +52,7 @@ function Creator() {
       if (f.intro.trim().length < 10) return "Please write a short intro.";
       return f.capabilities.trim() ? null : "Please list at least one thing your agent can do.";
     }
-    if (step === 3 && f.website && !/^https?:\/\/\S+\.\S+/.test(f.website.trim())) return "Website should start with https://";
+    if (step === 3) return linkProblem("Website", f.website) ?? linkProblem("Social link", f.social);
     return null;
   };
 
@@ -63,7 +64,7 @@ function Creator() {
 
   const submit = (status: AgentDraft["status"]) => {
     saveDraft({
-      id: `${Date.now()}`,
+      id: editingId ?? `${Date.now()}`,
       name: f.name.trim(),
       category: f.category,
       avatarRole: f.avatarRole,
@@ -77,6 +78,30 @@ function Creator() {
     });
     toast.success(status === "Draft" ? "Draft saved on this device." : "Saved as “Sent for review” on this device.");
     setF(empty);
+    setEditingId(null);
+    setStep(0);
+  };
+
+  const edit = (d: AgentDraft) => {
+    setF({
+      name: d.name,
+      category: d.category,
+      avatarRole: d.avatarRole,
+      intro: d.intro,
+      capabilities: d.capabilities.join("\n"),
+      monthly: d.monthly,
+      yearly: d.yearly,
+      website: d.website,
+      social: d.social,
+    });
+    setEditingId(d.id);
+    setStep(0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const cancelEdit = () => {
+    setF(empty);
+    setEditingId(null);
     setStep(0);
   };
 
@@ -86,6 +111,12 @@ function Creator() {
     <main className="mx-auto w-full max-w-2xl px-4 py-8">
       <h1 className="text-3xl font-extrabold sm:text-4xl">Creator Studio</h1>
       <p className="mt-1 text-muted-foreground">Add your agent in 5 small steps.</p>
+      {editingId ? (
+        <p className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-primary bg-accent px-4 py-2 text-sm font-semibold">
+          <span className="min-w-0 truncate">Editing {f.name || "your agent"}</span>
+          <button type="button" onClick={cancelEdit} className="shrink-0 text-primary hover:underline">Cancel</button>
+        </p>
+      ) : null}
 
       <ol className="mt-6 flex gap-1" aria-label="Steps">
         {STEPS.map((s, i) => (
@@ -204,7 +235,22 @@ function Creator() {
                   <span className="block truncate font-bold">{d.name}</span>
                   <span className="block truncate text-sm text-muted-foreground">{categories.find((c) => c.slug === d.category)?.name} · {d.status}</span>
                 </span>
-                <Button variant="ghost" size="sm" onClick={() => removeDraft(d.id)}>Remove</Button>
+                <span className="flex shrink-0 items-center gap-1">
+                  {d.status === "Draft" || d.status === "Needs changes" ? (
+                    <Button variant="ghost" size="sm" onClick={() => edit(d)} aria-label={`Edit ${d.name}`}>Edit</Button>
+                  ) : null}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label={`Remove ${d.name}`}
+                    onClick={() => {
+                      removeDraft(d.id);
+                      if (editingId === d.id) cancelEdit();
+                    }}
+                  >
+                    Remove
+                  </Button>
+                </span>
               </li>
             ))}
           </ul>
