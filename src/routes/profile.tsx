@@ -29,13 +29,13 @@ function Profile() {
     <main className="mx-auto w-full max-w-2xl px-4 py-8">
       <h1 className="text-3xl font-extrabold sm:text-4xl">Profile</h1>
 
-      <section className="mt-6 rounded-3xl border border-border bg-card p-5">
+      <section className="mt-6 rounded-3xl surface p-5">
         <h2 className="text-xl font-bold">Sign in</h2>
         <p className="mt-1 text-muted-foreground">You're browsing as a guest. Sign-in happens in MyAgent with your Google account.</p>
         <div className="mt-4"><GoogleButton /></div>
       </section>
 
-      <section className="mt-4 rounded-3xl border border-border bg-card p-5">
+      <section className="mt-4 rounded-3xl surface p-5">
         <h2 className="text-xl font-bold">Language & prices</h2>
         <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <span>Language</span>
@@ -51,7 +51,7 @@ function Profile() {
         </div>
       </section>
 
-      <section className="mt-4 rounded-3xl border border-border bg-card p-5">
+      <section className="mt-4 rounded-3xl surface p-5">
         <h2 className="text-xl font-bold">I am a…</h2>
         <div role="radiogroup" aria-label="Role" className="mt-3 grid gap-3 sm:grid-cols-3">
           {roles.map((r) => (

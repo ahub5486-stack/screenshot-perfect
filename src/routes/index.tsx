@@ -13,9 +13,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Software Vala™ — AI Agent Marketplace" },
-      { name: "description", content: "Browse friendly AI agents for education, hotels, healthcare, retail and 26 more business areas. Talk to one, try a demo, pick a plan." },
+      { name: "description", content: "Browse friendly AI agents for education, hotels, healthcare, retail and 44 more business areas. Talk to one, try a demo, pick a plan." },
       { property: "og:title", content: "Software Vala™ — AI Agent Marketplace" },
-      { property: "og:description", content: "Browse friendly AI agents for 30 business areas. Talk to one, try a demo, pick a plan." },
+      { property: "og:description", content: "Browse friendly AI agents for 48 business areas. Talk to one, try a demo, pick a plan." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const quickPicks = ["education", "hotel", "healthcare", "pos-retail", "restaurant", "real-estate"];
+const quickPicks = ["education-e-learning", "hotel-hospitality", "healthcare-hospital", "e-commerce-retail", "restaurant-food", "real-estate-property"];
 
 function Index() {
   const { t } = usePrefs();
@@ -32,7 +32,7 @@ function Index() {
       <h1 className="sr-only">Software Vala AI Agent Marketplace</h1>
       <HeroBanner />
 
-      <section className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-border bg-card p-4 sm:p-5">
+      <section className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl surface p-4 sm:p-5">
         <img
           src={ayraFace.url}
           alt="AYRA, Software Vala's main AI"
@@ -61,7 +61,7 @@ function Index() {
               ) : null;
             })}
             <Link to="/categories" className="shrink-0 rounded-full border border-input px-3 py-1.5 text-sm font-semibold text-primary hover:bg-accent">
-              All 30 →
+              All {categories.length} →
             </Link>
           </div>
         </div>

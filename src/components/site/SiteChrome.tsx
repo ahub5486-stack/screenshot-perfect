@@ -20,7 +20,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 shadow-header backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3">
         <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="Software Vala home">
           <img src="/favicon.png" alt="" width={40} height={40} className="h-10 w-10 rounded-full" />

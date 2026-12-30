@@ -68,7 +68,7 @@ function GetAgent() {
         ))}
       </ol>
 
-      <section className="mt-6 rounded-3xl border border-border bg-card p-6 sm:p-8">
+      <section className="mt-6 rounded-3xl surface p-6 sm:p-8">
         <p className="text-sm font-semibold text-pumpkin">Step {step + 1} of {STEPS.length}</p>
         <h2 className="mt-1 text-2xl font-extrabold">{STEPS[step]}</h2>
 

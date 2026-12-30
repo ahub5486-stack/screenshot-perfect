@@ -125,7 +125,7 @@ function Explore() {
           ))}
         </div>
       ) : (
-        <div className="mt-6 rounded-2xl border border-border bg-card p-8 text-center">
+        <div className="mt-6 rounded-2xl surface p-8 text-center">
           <p className="text-lg font-semibold">No agent matches that yet.</p>
           <p className="mt-1 text-muted-foreground">Try a simpler word, or clear the filters.</p>
           <button type="button" onClick={() => void navigate({ to: ".", search: {} })} className="mt-4 rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground">

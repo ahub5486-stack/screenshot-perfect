@@ -35,11 +35,11 @@ function Admin() {
       <h1 className="text-3xl font-extrabold sm:text-4xl">Admin</h1>
       <p className="mt-1 text-muted-foreground">Preview: shows agents sent for review from this device. The real review queue arrives with the live marketplace.</p>
       {waiting.length === 0 ? (
-        <p className="mt-6 rounded-2xl border border-border bg-card p-5 text-muted-foreground">Nothing is waiting for review.</p>
+        <p className="mt-6 rounded-2xl surface p-5 text-muted-foreground">Nothing is waiting for review.</p>
       ) : (
         <ul className="mt-6 space-y-2">
           {waiting.map((d) => (
-            <li key={d.id} className="rounded-2xl border border-border bg-card p-4">
+            <li key={d.id} className="rounded-2xl surface p-4">
               <p className="font-bold">{d.name}</p>
               <p className="text-sm text-muted-foreground">{categories.find((c) => c.slug === d.category)?.name} · {d.intro}</p>
               {d.capabilities.length > 0 ? (
@@ -64,7 +64,7 @@ function Admin() {
           <h2 className="text-xl font-bold">Reviewed</h2>
           <ul className="mt-3 space-y-2">
             {reviewed.map((d) => (
-              <li key={d.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card p-4">
+              <li key={d.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl surface p-4">
                 <span className="min-w-0">
                   <span className="block truncate font-bold">{d.name}</span>
                   <span className="block truncate text-sm text-muted-foreground">{d.status}</span>

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/my-agents")({
   component: MyAgents,
 });
 
-const card = "rounded-3xl border border-border bg-card p-5";
+const card = "rounded-3xl surface p-5";
 
 function MyAgents() {
   const { saved, voiceAddon, setVoiceAddon, t } = usePrefs();

@@ -59,7 +59,7 @@ function Support() {
       {groups.map((g) => (
         <section key={g.title} className="mt-8">
           <h2 className="text-xl font-bold">{g.title}</h2>
-          <Accordion type="single" collapsible className="mt-2 rounded-2xl border border-border bg-card px-4">
+          <Accordion type="single" collapsible className="mt-2 rounded-2xl surface px-4">
             {g.items.map(([q, a]) => (
               <AccordionItem key={q} value={q} className="last:border-b-0">
                 <AccordionTrigger className="text-left text-base font-semibold">{q}</AccordionTrigger>

@@ -127,7 +127,7 @@ function Creator() {
         ))}
       </ol>
 
-      <section className="mt-5 rounded-3xl border border-border bg-card p-5 sm:p-7">
+      <section className="mt-5 rounded-3xl surface p-5 sm:p-7">
         {step === 0 ? (
           <div className="space-y-4">
             <div>
@@ -226,11 +226,11 @@ function Creator() {
         <h2 className="text-xl font-bold">Your agents</h2>
         <p className="text-xs text-muted-foreground">Preview: kept on this device until the live marketplace is connected.</p>
         {drafts.length === 0 ? (
-          <p className="mt-3 rounded-2xl border border-border bg-card p-4 text-muted-foreground">Nothing here yet.</p>
+          <p className="mt-3 rounded-2xl surface p-4 text-muted-foreground">Nothing here yet.</p>
         ) : (
           <ul className="mt-3 space-y-2">
             {drafts.map((d) => (
-              <li key={d.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card p-4">
+              <li key={d.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl surface p-4">
                 <span className="min-w-0">
                   <span className="block truncate font-bold">{d.name}</span>
                   <span className="block truncate text-sm text-muted-foreground">{categories.find((c) => c.slug === d.category)?.name} · {d.status}</span>

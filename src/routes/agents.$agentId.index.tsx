@@ -49,7 +49,7 @@ function AgentProfile() {
         ← {agent.categoryName}
       </Link>
 
-      <section className="mt-3 grid gap-6 rounded-3xl border border-border bg-card p-5 sm:grid-cols-[16rem_minmax(0,1fr)] sm:p-8">
+      <section className="mt-3 grid gap-6 rounded-3xl surface p-5 sm:grid-cols-[16rem_minmax(0,1fr)] sm:p-8">
         <img
           src={agent.avatar}
           alt={`${agent.name}, ${agent.categoryName} agent`}
@@ -98,7 +98,7 @@ function AgentProfile() {
       </section>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <section className="rounded-2xl border border-border bg-card p-5">
+        <section className="rounded-2xl surface p-5">
           <h2 className="text-xl font-bold">What {agent.name} can do</h2>
           <ul className="mt-3 space-y-2">
             {category?.capabilities.map((cap) => (
@@ -110,7 +110,7 @@ function AgentProfile() {
           </ul>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card p-5">
+        <section className="rounded-2xl surface p-5">
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold">Price</h2>
             <SampleTag label="Sample price" />
@@ -143,7 +143,7 @@ function AgentProfile() {
         </section>
       </div>
 
-      <section className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card p-5">
+      <section className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl surface p-5">
         <div className="min-w-0">
           <p className="text-sm text-muted-foreground">Made by</p>
           <p className="truncate text-lg font-bold">{SAMPLE_CREATOR.name}</p>

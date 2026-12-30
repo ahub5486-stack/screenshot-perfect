@@ -195,7 +195,7 @@ function TalkPage() {
         <Link to="/agents/$agentId" params={{ agentId: agent.id }} className="text-sm font-semibold text-primary hover:underline">
           ← Back to {agent.name}
         </Link>
-        <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl border border-border bg-card p-4 md:grid-cols-1 md:text-center">
+        <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl surface p-4 md:grid-cols-1 md:text-center">
           <div className="relative mx-auto h-24 w-24 md:h-48 md:w-48">
             <img
               src={agent.avatar}
@@ -222,7 +222,7 @@ function TalkPage() {
           </div>
         </div>
 
-        <div className="mt-3 rounded-2xl border border-border bg-card p-4">
+        <div className="mt-3 rounded-2xl surface p-4">
           <label className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
             <span className="min-w-0">
               <span className="block text-sm font-bold">Speech-to-Speech</span>
@@ -240,7 +240,7 @@ function TalkPage() {
         </div>
       </aside>
 
-      <section aria-label={`Chat with ${agent.name}`} className="flex min-h-[28rem] min-w-0 flex-col rounded-3xl border border-border bg-card">
+      <section aria-label={`Chat with ${agent.name}`} className="flex min-h-[28rem] min-w-0 flex-col rounded-3xl surface">
         <div role="log" aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-5 md:max-h-[60vh]">
           {messages.map((m) => (
             <div key={m.id} className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}>
