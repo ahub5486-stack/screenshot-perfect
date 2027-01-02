@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { agents, agentsIn, categories, discoveryRows, heroPods, getCategory } from "@/data/catalog";
+import { groundSeeds } from "@/data/ground-agents";
 
 const MASTER = [
   "Business & ERP", "Finance & Accounting", "CRM & Sales", "E-Commerce & Retail", "Healthcare & Hospital",
@@ -41,5 +42,24 @@ describe("marketplace catalog", () => {
 
   it("points every banner slide at a real category", () => {
     for (const p of heroPods) if (p.categorySlug) expect(getCategory(p.categorySlug), p.title).toBeDefined();
+  });
+
+  it("lists every small-business agent once, in a real category", () => {
+    for (const [id, , slug] of groundSeeds) {
+      expect(getCategory(slug), id).toBeDefined();
+      expect(agents.filter((a) => a.id === id).length, id).toBe(1);
+    }
+  });
+
+  it("has no double agent: every id, name and agent ID is unique", () => {
+    expect(new Set(agents.map((a) => a.id)).size).toBe(agents.length);
+    expect(new Set(agents.map((a) => a.name.toLowerCase())).size).toBe(agents.length);
+    expect(new Set(agents.map((a) => a.agentId)).size).toBe(agents.length);
+  });
+
+  it("gives every agent its own picture", () => {
+    const missing = agents.filter((a) => !a.avatar).map((a) => a.id);
+    expect(missing).toEqual([]);
+    expect(new Set(agents.map((a) => a.avatar)).size).toBe(agents.length);
   });
 });

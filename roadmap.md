@@ -1,7 +1,11 @@
 # Roadmap
-- [x] Agent pictures (90 robots + AYRA)
-- [ ] Design system, navigation, language and currency (₹/$ by visitor)
-- [ ] Home, Explore, Categories, Agent profile, Talk to Agent, plan journey
-- [ ] My Agents, Support, Profile, Creator Studio, Admin
-- [ ] Check in the browser
-- [x] Use the two uploaded AYRA pictures (face + logo)
+- [x] 48 master categories, 147 sample agents with pictures, 7 home sections
+- [ ] 500 small-business agents from the user's list, each with a matching robot picture (details in scripts/agent-pictures/spec.py, 16 per sheet via sheet.sh)
+  - [x] 1-100 (list categories 1-6)
+  - [ ] 101-200 (food production, workshops, construction, livestock)
+  - [ ] 201-300 (fishing, markets, rental, training)
+  - [ ] 301-400 (health, household, textile, local finance)
+  - [ ] 401-500 (jobs, utilities, events, digital operations)
+  - Near-duplicate names in the list stay separate agents; give each a clearly different intro and picture. Misplaced ideas go to the master category that fits.
+- [ ] Unchecked from earlier rounds: Creator Studio edit, Admin review buttons, chat typing, read-aloud, mic, Try Demo, plan steps, role switch
+- [ ] "Coming soon" agents should not reach Choose Plan

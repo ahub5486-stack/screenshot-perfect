@@ -33,3 +33,4 @@ use the editor.
 - Catalog is sample data in `src/data/catalog.ts`; replace it with live data behind `src/lib/myagent-config.ts`, the only place that names the MyAgent backend. Why: one boundary to wire, no mocked sign-in or billing.
 - Visitor settings (language, currency, role preview, saved agents, drafts) live in `src/lib/prefs.tsx` on the device until the MyAgent backend owns accounts. Why: sign-in belongs to MyAgent, not this site.
 - Agent avatars are CDN pointers in `src/assets/avatars/<agent id>.webp.asset.json`, resolved by `src/lib/avatars.ts`. Why: light thumbnails, nothing binary in the repo.
+- Small-business agents live in `src/data/ground-agents.ts`, written from `scripts/agent-pictures/spec.py`; `sheet.sh` there makes a picture sheet and saves each avatar pointer at once. Why: `/tmp` is wiped between sessions, so list and pictures must land in the project immediately.

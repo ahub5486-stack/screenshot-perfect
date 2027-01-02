@@ -1,3 +1,4 @@
+import { groundSeeds } from "@/data/ground-agents";
 import { avatarUrl } from "@/lib/avatars";
 import type { Plan } from "@/lib/pricing";
 
@@ -603,7 +604,12 @@ export const categories: Category[] = seeds.map((s) => ({
 }));
 
 export const agents: Agent[] = seeds.flatMap((s) =>
-  s.agents.map(([id, name, intro, plan, langs, flags], i) => {
+  [
+    ...s.agents,
+    ...groundSeeds
+      .filter((g) => g[2] === s.slug)
+      .map(([id, name, , intro, plan, langs]): AgentSeed => [id, name, intro, plan, langs]),
+  ].map(([id, name, intro, plan, langs, flags], i) => {
     const has = (f: Flag) => ((flags ?? "") + (EXTRA[id] ?? "")).includes(f);
     return {
       id,
